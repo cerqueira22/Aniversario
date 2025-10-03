@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Que dia nos conhecemos?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .container {
+      max-width: 400px;
+      margin: 80px auto 0 auto;
+      padding: 36px 24px;
+      background: linear-gradient(135deg, #ed6ea0 0%, #ec8c69 100%);
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 0 40px 10px rgba(80,0,60,0.4);
+      position: relative;
+      z-index: 2;
+      border: 2px solid #fff3;
+    }
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 24px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #fff;
+      text-shadow: 0 2px 10px #ef8;
+    }
+    input[type="text"] {
+      width: 90%;
+      padding: 12px;
+      font-size: 1em;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 16px;
+      box-shadow: 0 0 8px 1px #fff5;
+    }
+    button {
+      padding: 10px 30px;
+      border-radius: 8px;
+      border: none;
+      background: #ff80b6;
+      color: #222;
+      font-size: 1.1em;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+      box-shadow: 0 0 8px 1px #fff3;
+    }
+    button:hover {
+      background: #ff3a99;
+    }
+    .msg-erro {
+      margin-top: 16px;
+      color: #ff6b6b;
+      font-size: 1.06em;
+      font-weight: 500;
+      min-height: 24px;
+      transition: opacity 0.2s;
+      text-shadow: 0 2px 8px #000a;
+    }
+    .emojis-bg {
+      position: fixed;
+      left: 0; top: 0;
+      width: 100vw; height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .emoji {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.78;
+      filter: drop-shadow(0 2px 6px #fff2);
+    }
+
+    /* ANIMAÇÕES FLORES E BORBOLETAS - cada uma diferente! */
+    /* Flores */
+    .flower1 { left:4%;top:82%;font-size:2.6em; animation: flor1 12s ease-in-out infinite;}
+    .flower2 { left:18%;top:89%;font-size:2em;  animation: flor2 13s ease-in-out infinite;}
+    .flower3 { left:38%;top:90%;font-size:2.4em; animation: flor3 10s ease-in-out infinite;}
+    .flower4 { left:60%;top:85%;font-size:3em;   animation: flor4 14s ease-in-out infinite;}
+    .flower5 { left:80%;top:92%;font-size:2em;   animation: flor5 12.5s ease-in-out infinite;}
+    .flower6 { left:85%;top:70%;font-size:1.8em; animation: flor6 11s ease-in-out infinite;}
+    .flower7 { left:70%;top:96%;font-size:2.2em; animation: flor7 13.2s ease-in-out infinite;}
+    .flower8 { left:50%;top:97%;font-size:2.5em; animation: flor8 12.8s ease-in-out infinite;}
+    @keyframes flor1 { 0%{transform:translateY(0);} 50%{transform:translateY(-25px) scale(1.12) rotate(-9deg);} 100%{transform:translateY(0);} }
+    @keyframes flor2 { 0%{transform:translateY(0);} 40%{transform:translateY(-20px) scale(1.07) rotate(6deg);} 100%{transform:translateY(0);} }
+    @keyframes flor3 { 0%{transform:translateY(0);} 60%{transform:translateY(-35px) scale(0.95) rotate(-8deg);} 100%{transform:translateY(0);} }
+    @keyframes flor4 { 0%{transform:translateY(0);} 50%{transform:translateY(-28px) scale(1.09) rotate(8deg);} 100%{transform:translateY(0);} }
+    @keyframes flor5 { 0%{transform:translateY(0);} 55%{transform:translateY(-22px) scale(1.05) rotate(-7deg);} 100%{transform:translateY(0);} }
+    @keyframes flor6 { 0%{transform:translateY(0);} 52%{transform:translateY(-16px) scale(1.02) rotate(-10deg);} 100%{transform:translateY(0);} }
+    @keyframes flor7 { 0%{transform:translateY(0);} 38%{transform:translateY(-19px) scale(0.97) rotate(6deg);} 100%{transform:translateY(0);} }
+    @keyframes flor8 { 0%{transform:translateY(0);} 60%{transform:translateY(-32px) scale(1.06) rotate(-5deg);} 100%{transform:translateY(0);} }
+
+    /* Borboletas */
+    .butterfly1 { left:8%;top:12%;font-size:2em;   animation: btf1 16s linear infinite;}
+    .butterfly2 { left:23%;top:35%;font-size:2.5em; animation: btf2 18s linear infinite;}
+    .butterfly3 { left:39%;top:18%;font-size:1.7em; animation: btf3 14s linear infinite;}
+    .butterfly4 { left:60%;top:12%;font-size:2.8em; animation: btf4 17s linear infinite;}
+    .butterfly5 { left:80%;top:28%;font-size:2em;   animation: btf5 15s linear infinite;}
+    .butterfly6 { left:75%;top:50%;font-size:2.2em; animation: btf6 20s linear infinite;}
+    .butterfly7 { left:50%;top:5%;font-size:2.6em;  animation: btf7 14.5s linear infinite;}
+    .butterfly8 { left:15%;top:60%;font-size:1.9em; animation: btf8 16.5s linear infinite;}
+    @keyframes btf1 { 0%{transform:translateY(0) scaleX(1);} 20%{transform:translateY(-60px) scaleX(-1);} 40%{transform:translateY(-120px) scaleX(1);} 60%{transform:translateY(-60px) scaleX(-1);} 100%{transform:translateY(0) scaleX(1);} }
+    @keyframes btf2 { 0%{transform:translateY(0) scale(1) rotate(0deg);} 25%{transform:translateY(-40px) scale(0.97) rotate(22deg);} 50%{transform:translateY(-80px) scale(1.3) rotate(-22deg);} 75%{transform:translateY(-40px) scale(1) rotate(0deg);} 100%{transform:translateY(0) scale(1) rotate(0deg);} }
+    @keyframes btf3 { 0%{transform:translateY(0) scaleX(-1);} 50%{transform:translateY(-65px) scaleX(1);} 100%{transform:translateY(0) scaleX(-1);} }
+    @keyframes btf4 { 0%{transform:translateY(0) scale(1);} 40%{transform:translateY(-100px) scale(1.2);} 80%{transform:translateY(-50px) scale(0.9);} 100%{transform:translateY(0) scale(1);} }
+    @keyframes btf5 { 0%{transform:translateY(0) scaleX(1);} 60%{transform:translateY(-70px) scaleX(-1);} 100%{transform:translateY(0) scaleX(1);} }
+    @keyframes btf6 { 0%{transform:translateY(0) rotate(0deg);} 30%{transform:translateY(-80px) rotate(16deg);} 60%{transform:translateY(-60px) rotate(-16deg);} 100%{transform:translateY(0) rotate(0deg);} }
+    @keyframes btf7 { 0%{transform:translateY(0);} 50%{transform:translateY(-90px);} 100%{transform:translateY(0);} }
+    @keyframes btf8 { 0%{transform:translateY(0) scale(1);} 45%{transform:translateY(-60px) scale(1.07);} 100%{transform:translateY(0) scale(1);} }
+  </style>
+</head>
+<body>
+  <div class="emojis-bg">
+    <!-- Flores animadas, cada uma com uma animação diferente -->
+    <span class="emoji flower1">🌸</span>
+    <span class="emoji flower2">🌻</span>
+    <span class="emoji flower3">🌺</span>
+    <span class="emoji flower4">🌷</span>
+    <span class="emoji flower5">🌼</span>
+    <span class="emoji flower6">🌹</span>
+    <span class="emoji flower7">🌻</span>
+    <span class="emoji flower8">🌸</span>
+    <!-- Borboletas animadas, cada uma voando diferente -->
+    <span class="emoji butterfly1">🦋</span>
+    <span class="emoji butterfly2">🦋</span>
+    <span class="emoji butterfly3">🦋</span>
+    <span class="emoji butterfly4">🦋</span>
+    <span class="emoji butterfly5">🦋</span>
+    <span class="emoji butterfly6">🦋</span>
+    <span class="emoji butterfly7">🦋</span>
+    <span class="emoji butterfly8">🦋</span>
+  </div>
+  <div class="container">
+    <h1>Que dia nos conhecemos?</h1>
+    <input type="text" placeholder="Digite sua resposta aqui..." id="resposta" autocomplete="off" />
+    <br>
+    <button onclick="verificarResposta()">Responder</button>
+    <div class="msg-erro" id="msgErro"></div>
+  </div>
+  <script>
+    function verificarResposta() {
+      const resposta = document.getElementById('resposta').value.trim().replace(/[^\d\/]/g, '');
+      const msgErro = document.getElementById('msgErro');
+      // Aceita 18/11/2023, 18-11-2023, 18.11.2023, 18 11 2023, etc.
+      const respostasAceitas = [
+        "18/11/2023", "18-11-2023", "18.11.2023", "18 11 2023", "18112023"
+      ];
+      // Normaliza para comparar
+      let normalizada = resposta.replace(/[\.\-\s]/g, "/");
+      if (normalizada === "18/11/2023" || respostasAceitas.includes(resposta) || resposta.replace(/[\D]/g,"") === "18112023") {
+        window.location.href = "";
+      } else {
+        msgErro.textContent = "Não esperava que ia esquecer deste dia tão especial p-p";
+      }
+    }
+    // Enter = botão
+    document.getElementById('resposta').addEventListener('keydown', function(e){
+      if (e.key === "Enter") verificarResposta();
+    });
+  </script>
+</body>
+</html> 
